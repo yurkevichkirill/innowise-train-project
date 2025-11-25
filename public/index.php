@@ -3,21 +3,21 @@
 require_once 'autoload.php';
 
 //use App\DataAccess\CommerceContext;
-//use App\DataAccess\ProductRepository;
-//use App\Domain\ProductService;
+//use App\DataAccess\ItemRepository;
+//use App\Domain\ItemService;
 //use App\UserInterface\HomeController;
 //use App\UserInterface\UserContextAdapter;
 
 $controller = new App\UserInterface\HomeController(
-        new App\Domain\ProductService(
-                new App\DataAccess\ProductRepository(
+        new App\Domain\ItemService(
+                new App\DataAccess\ItemRepository(
                         new App\DataAccess\CommerceContext()),
                 new App\UserInterface\UserContextAdapter()));
 
 $vm = $controller->index();
 
-foreach($vm->products as $productModel) {
-    echo $productModel->summaryText . "<br>";
+foreach($vm->items as $itemModel) {
+    echo $itemModel->summaryText . "<br>";
 }
 //$routes = require __DIR__ . '/../src/routes.php';
 //

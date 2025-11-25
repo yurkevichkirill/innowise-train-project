@@ -2,7 +2,7 @@
 
 namespace App\UserInterface;
 
-class ProductViewModel
+class ItemViewModel
 {
     public string $summaryText;
     public function __construct($name, $unitPrice)

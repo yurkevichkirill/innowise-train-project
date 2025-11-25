@@ -3,21 +3,21 @@
 namespace App\UserInterface;
 
 
-use App\Domain\IProductService;
+use App\Domain\IItemService;
 
 class HomeController
 {
-    public function __construct(private IProductService $productService){}
+    public function __construct(private IItemService $itemService){}
 
-    public function index(): FeatureProductsViewModel
+    public function index(): FeatureItemsViewModel
     {
-        $products = $this->productService->getFeatureProducts();
+        $items = $this->itemService->getFeatureItems();
 
-        return new FeatureProductsViewModel(array_map(
-            fn($product) => new ProductViewModel($product->name,
-                $product->unitPrice
+        return new FeatureItemsViewModel(array_map(
+            fn($item) => new ItemViewModel($item->name,
+                $item->unitPrice
             ),
-            $products)
+                $items)
         );
     }
 }

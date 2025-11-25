@@ -2,26 +2,26 @@
 
 namespace App\DataAccess;
 
-use App\Domain\Product;
+use App\Domain\Item;
 
 class CommerceContext
 {
-    public array $products = [];
+    public array $items = [];
 
     public function __construct()
     {
-        $this->products = [
-            $this->createProduct("Chocolate Paradise", 49.99, true),
-            $this->createProduct("Asparagus Supreme", 89.90, true),
-            $this->createProduct("Regular Apple", 5.50, false),
-            $this->createProduct("Premium Steak", 199.90, true),
+        $this->items = [
+            $this->createItem("Video Card Nvidia 1050TI", 499.99, true),
+            $this->createItem("Processor Intel core I9", 809.90, true),
+            $this->createItem("RAM Kingston 16gb", 56.50, false),
+            $this->createItem("Motherboard ASUS", 248.90, true),
         ];
     }
-    public function createProduct(string $name, float $unitPrice, bool $isFeatured): Product {
-        $product = new Product();
-        $product->name = $name;
-        $product->unitPrice = $unitPrice;
-        $product->isFeatured = $isFeatured;
-        return $product;
+    public function createItem(string $name, float $unitPrice, bool $isFeatured): Item {
+        $item = new Item();
+        $item->name = $name;
+        $item->unitPrice = $unitPrice;
+        $item->isFeatured = $isFeatured;
+        return $item;
     }
 }

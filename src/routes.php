@@ -18,7 +18,7 @@ return [
 
         '/users/{id}' => [UserController::class, 'show'],
         '/products/{title}' => function ($title) {
-            echo json_encode(['message' => "Product $title"]);
+            echo json_encode(['message' => "Item $title"]);
         }
     ],
 

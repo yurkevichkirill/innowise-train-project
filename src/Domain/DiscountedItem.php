@@ -2,7 +2,7 @@
 
 namespace App\Domain;
 
-class DiscountedProduct
+class DiscountedItem
 {
     public function __construct(
         public string $name,
