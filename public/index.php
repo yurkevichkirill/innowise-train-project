@@ -3,14 +3,14 @@
 require_once 'autoload.php';
 
 //use App\DataAccess\CommerceContext;
-//use App\DataAccess\SqlProductRepository;
+//use App\DataAccess\ProductRepository;
 //use App\Domain\ProductService;
 //use App\UserInterface\HomeController;
 //use App\UserInterface\UserContextAdapter;
 
 $controller = new App\UserInterface\HomeController(
         new App\Domain\ProductService(
-                new App\DataAccess\SqlProductRepository(
+                new App\DataAccess\ProductRepository(
                         new App\DataAccess\CommerceContext()),
                 new App\UserInterface\UserContextAdapter()));
 
