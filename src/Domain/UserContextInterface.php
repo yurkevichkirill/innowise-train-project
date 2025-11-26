@@ -2,7 +2,7 @@
 
 namespace App\Domain;
 
-interface IUserContext
+interface UserContextInterface
 {
     public function isInRole();
 }

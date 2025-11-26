@@ -3,11 +3,11 @@
 namespace App\UserInterface;
 
 
-use App\Domain\IItemService;
+use App\Domain\ItemServiceInterface;
 
 class HomeController
 {
-    public function __construct(private IItemService $itemService){}
+    public function __construct(private ItemServiceInterface $itemService){}
 
     public function index(): FeatureItemsViewModel
     {

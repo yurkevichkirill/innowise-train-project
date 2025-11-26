@@ -2,9 +2,9 @@
 
 namespace App\DataAccess;
 
-use App\Domain\IItemRepository;
+use App\Domain\ItemRepositoryInterface;
 
-class ItemRepository implements IItemRepository
+class ItemRepository implements ItemRepositoryInterface
 {
     public function __construct(private readonly CommerceContext $context) {}
     public function getFeatureItems(): array

@@ -6,19 +6,19 @@ require_once 'autoload.php';
 //use App\DataAccess\ItemRepository;
 //use App\Domain\ItemService;
 //use App\UserInterface\HomeController;
-//use App\UserInterface\UserContextAdapter;
+//use App\UserInterface\UserContextInterfaceAdapter;
+try {
+    $controller = new App\Container()->get(App\UserInterface\HomeController::class);
 
-$controller = new App\UserInterface\HomeController(
-        new App\Domain\ItemService(
-                new App\DataAccess\ItemRepository(
-                        new App\DataAccess\CommerceContext()),
-                new App\UserInterface\UserContextAdapter()));
+    $vm = $controller->index();
 
-$vm = $controller->index();
-
-foreach($vm->items as $itemModel) {
-    echo $itemModel->summaryText . "<br>";
+    foreach($vm->items as $itemModel) {
+        echo $itemModel->summaryText . "<br>";
+    }
+} catch (Throwable $exception) {
+    echo 'Ошибка: ' . $exception->getMessage();
 }
+
 //$routes = require __DIR__ . '/../src/routes.php';
 //
 //$router = new Router();

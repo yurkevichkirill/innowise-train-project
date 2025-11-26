@@ -2,10 +2,10 @@
 
 namespace App\UserInterface;
 
-use App\Domain\IUserContext;
+use App\Domain\UserContextInterface;
 use App\Domain\Role;
 
-class UserContextAdapter implements IUserContext
+class UserContextInterfaceAdapter implements UserContextInterface
 {
     //заглушка
     private Role $role = Role::PreferredCustomer;

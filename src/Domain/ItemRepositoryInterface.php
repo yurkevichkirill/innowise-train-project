@@ -2,7 +2,7 @@
 
 namespace App\Domain;
 
-interface IItemService
+interface ItemRepositoryInterface
 {
     public function getFeatureItems(): array;
 }

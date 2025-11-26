@@ -2,11 +2,11 @@
 
 namespace App\Domain;
 
-class ItemService implements IItemService
+class ItemService implements ItemServiceInterface
 {
     public function __construct(
-        private readonly IItemRepository $repository,
-        private readonly IUserContext    $userContext
+        private readonly ItemRepositoryInterface $repository,
+        private readonly UserContextInterface $userContext
     ){}
 
     public function getFeatureItems(): array
