@@ -1,7 +1,8 @@
 <?php
 
-namespace App\UserInterface;
+declare(strict_types=1);
 
+namespace App\UserInterface;
 
 use App\Domain\ItemServiceInterface;
 
