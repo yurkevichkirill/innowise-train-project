@@ -25,6 +25,9 @@ db:
 redis:
 	docker compose exec -it redis redis-cli
 
+clickhouse:
+	docker compose exec -it clickhouse clickhouse-client
+
 composer-install:
 	docker compose exec php composer install
 

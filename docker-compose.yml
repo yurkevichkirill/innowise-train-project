@@ -66,10 +66,24 @@ services:
     ports:
       - "${REDIS_PORT}:6379"
     volumes:
-      - ./data/redis:/data
+      - ./data/redis:/data/redis
     networks:
       - app-network
 
+  clickhouse:
+    container_name: clickhouse
+    image: clickhouse/clickhouse-server:latest
+    restart: always
+    environment:
+      - CLICKHOUSE_USER=${CLICKHOUSE_USER}
+      - CLICKHOUSE_PASSWORD=${CLICKHOUSE_PASSWORD}
+    ports:
+      - "${CLICKHOUSE_HTTP_PORT}:8123"
+      - "${CLICKHOUSE_NATIVE_PORT}:9001"
+    volumes:
+      - ./data/clickhouse:/var/lib/clickhouse
+    networks:
+      - app-network
 
 networks:
   app-network:
